@@ -4,6 +4,8 @@ Bring a little of NASA's mission control to your MagicMirror². Monitor reported
 
 No API key or account is required.
 
+![screenshot](MMM-DeepSpaceNetwork.png)
+
 ## Features
 
 - Live reported communications from Goldstone (USA), Madrid (Spain) and Canberra (Australia).
