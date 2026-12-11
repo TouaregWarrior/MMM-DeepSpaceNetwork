@@ -3,6 +3,7 @@
   "version": "1.4.0",
   "author": "TouaregWarrior",
   "description": "Displays NASA Deep Space Network communications and spacecraft activity on MagicMirror².",
+  "license": "MIT",
   "keywords": [
     "space",
     "nasa",
