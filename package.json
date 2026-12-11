@@ -1,1 +1,27 @@
-{"name":"mmm-deepspacenetwork","version":"1.4.0","private":true,"scripts":{"test":"node --test"},"dependencies":{"fast-xml-parser":"^5.3.0"}}
+{
+  "name": "mmm-deepspacenetwork",
+  "version": "1.4.0",
+  "author": "TouaregWarrior",
+  "description": "Displays NASA Deep Space Network communications and spacecraft activity on MagicMirror².",
+  "keywords": [
+    "space",
+    "nasa",
+    "deep-space-network",
+    "spacecraft",
+    "astronomy"
+  ],
+  "homepage": "https://github.com/TouaregWarrior/MMM-DeepSpaceNetwork",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TouaregWarrior/MMM-DeepSpaceNetwork.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TouaregWarrior/MMM-DeepSpaceNetwork/issues"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.3.0"
+  }
+}
