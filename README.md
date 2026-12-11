@@ -21,22 +21,27 @@ No API key or account is required.
 
 ## Installation
 
-Download and extract the module into `~/MagicMirror/modules/MMM-DeepSpaceNetwork`. Ensure the module JavaScript file is directly inside that directory, not a second nested folder.
-
 ```bash
+cd ~/MagicMirror/modules
+git clone https://github.com/TouaregWarrior/MMM-DeepSpaceNetwork.git
 cd ~/MagicMirror/modules/MMM-DeepSpaceNetwork
 npm install --omit=dev
 ```
 
-This installs the XML parsing dependency locally. Add the configuration below to the `modules` array in `~/MagicMirror/config/config.js`, then restart MagicMirror. If you use PM2 with a process named `mm`:
+## Update
+
+Back up the existing module
+
+```bash
+cd ~/MagicMirror/modules/MMM-DeepSpaceNetwork
+git pull
+```
+Run `npm install --omit=dev` again if dependencies have changed.
+Then restart MagicMirror. If you use PM2 with a process named `mm`:
 
 ```bash
 pm2 restart mm
 ```
-
-### Updating
-
-Back up the existing module, replace its files with the new release and restart MagicMirror. Run `npm install --omit=dev` again if dependencies have changed.
 
 ## Display modes
 
@@ -46,7 +51,7 @@ Back up the existing module, replace its files with the new release and restart 
 | `stations` | Contact rows grouped by ground station. |
 | `detailed` | Rotates through individual contacts, displaying technical information and available mission descriptions. |
 
-## Example configuration
+## Configuration
 
 This example enables detailed mode and includes every configuration setting defined in v1.4. Change `displayMode` to `compact` or `stations` for the alternative layouts. The four `null` settings automatically enable technical fields in detailed mode only.
 
