@@ -1,8 +1,10 @@
 # MMM-DeepSpaceNetwork
 
-Bring a little of NASA's mission control to your MagicMirror². Monitor reported spacecraft communications across the Deep Space Network in near real time, from lunar orbiters to distant interstellar explorers.
+A [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) module by TouaregWarrior bringing a little of NASA's mission control to your mirror. Monitor reported spacecraft communications across the Deep Space Network in near real time, from lunar orbiters to distant interstellar explorers.
 
 No API key or account is required.
+
+## Example
 
 ![screenshot](MMM-DeepSpaceNetwork.png)
 
@@ -19,26 +21,64 @@ No API key or account is required.
 - Configurable fields, colours and font size.
 - Test, training and maintenance activity excluded by default.
 
+## Requirements
+
+- MagicMirror² with a compatible Node.js version.
+- Internet access to the NASA Deep Space Network feed.
+- XML parsing dependency (installed using npm below).
+- No API key or account required.
+
 ## Installation
 
-Download and extract the module into `~/MagicMirror/modules/MMM-DeepSpaceNetwork`. Ensure the module JavaScript file is directly inside that directory, not a second nested folder.
+Run the following commands to install the module:
 
-```bash
-cd ~/MagicMirror/modules/MMM-DeepSpaceNetwork
+```shell
+cd ~/MagicMirror/modules
+git clone https://github.com/TouaregWarrior/MMM-DeepSpaceNetwork.git
+cd MMM-DeepSpaceNetwork
 npm install --omit=dev
 ```
 
-This installs the XML parsing dependency locally. Add the configuration below to the `modules` array in `~/MagicMirror/config/config.js`, then restart MagicMirror. If you use PM2 with a process named `mm`:
+Alternatively, download and extract the module into `~/MagicMirror/modules/MMM-DeepSpaceNetwork`. Ensure the module JavaScript file is directly inside that directory, not a second nested folder. Run `npm install --omit=dev` inside the module directory to install the XML parsing dependency locally.
 
-```bash
+Add the configuration below to the `modules` array in `~/MagicMirror/config/config.js`, then restart MagicMirror². If you use PM2 with a process named `mm`:
+
+```shell
 pm2 restart mm
 ```
 
-### Updating
+## Updating
 
-Back up the existing module, replace its files with the new release and restart MagicMirror. Run `npm install --omit=dev` again if dependencies have changed.
+Run the following commands to update a Git installation:
 
-## Display modes
+```shell
+cd ~/MagicMirror/modules/MMM-DeepSpaceNetwork
+git pull
+npm install --omit=dev
+```
+
+For ZIP installations, back up the existing module and replace its files with the new release. Run `npm install --omit=dev` again if dependencies have changed.
+
+Restart MagicMirror² after updating.
+
+## Configuration
+
+To use this module, add the following configuration block to the modules array in the `config/config.js` file:
+
+```js
+{
+    module: "MMM-DeepSpaceNetwork",
+    position: "top_right",
+    header: "Deep Space Network",
+    config: {
+        // See below for configurable options
+    }
+},
+```
+
+The default display mode is compact. Restart MagicMirror² after changing the configuration.
+
+### Display Modes
 
 | Mode | Description |
 | --- | --- |
@@ -46,11 +86,11 @@ Back up the existing module, replace its files with the new release and restart 
 | `stations` | Contact rows grouped by ground station. |
 | `detailed` | Rotates through individual contacts, displaying technical information and available mission descriptions. |
 
-## Example configuration
+### Full Configuration Example
 
 This example enables detailed mode and includes every configuration setting defined in v1.4. Change `displayMode` to `compact` or `stations` for the alternative layouts. The four `null` settings automatically enable technical fields in detailed mode only.
 
-```javascript
+```js
 {
     module: "MMM-DeepSpaceNetwork",
     position: "top_right",
@@ -95,7 +135,7 @@ This example enables detailed mode and includes every configuration setting defi
 
 For a minimal installation, only the module name and position are required; the default display mode is compact.
 
-## Configuration reference
+## Configuration Options
 
 All intervals are in milliseconds. Boolean options accept `true` or `false`. For the four mode-dependent technical options, `null` means automatic: enabled in detailed mode and disabled otherwise.
 
@@ -151,14 +191,14 @@ All intervals are in milliseconds. Boolean options accept `true` or `false`. For
 
 For example:
 
-```javascript
+```js
 favourites: ["Voyager 1", "Voyager 2", "JWST"],
 onlyFavourites: false,
 ```
 
 Set `onlyFavourites` to `true` to show only matching contacts. This does not force a spacecraft to appear when no matching contact is reported.
 
-## Understanding the data
+## Understanding the Data
 
 | Indicator | Meaning |
 | --- | --- |
@@ -171,6 +211,14 @@ Only active data or carrier signals are counted as contacts. Inactive signals ma
 Reported range is displayed in kilometres. Where range is unavailable, distance can be estimated from round-trip light time using the speed of light. Estimated one-way light time is half the reported round-trip value. Nonzero frequency, wind and power values retain raw feed units pending verification.
 
 Spacecraft descriptions, launch dates and dish diameters use a limited local reference catalogue. Unknown spacecraft codes are retained and unavailable reference values are omitted. The absence of a contact does not imply spacecraft failure. Reported activity is not independent proof of successful telemetry; the source may contain testing or misidentified signals.
+
+## Data Sources
+
+Data is provided by NASA's [Deep Space Network Now](https://eyes.nasa.gov/apps/dsn-now/dsn.html) service through its [XML feed](https://eyes.nasa.gov/dsn/data/dsn.xml).
+
+This independent module is not affiliated with or endorsed by NASA. The XML endpoint is unofficial and may change without notice. Feed usage and attribution terms should be verified before public distribution. Spacecraft photographs and ground station clocks are not implemented in v1.4.
+
+Compact and detailed rendering, refresh and rotation have been observed on a Raspberry Pi MagicMirror installation. Signal interpretation has been compared with a partial live XML snapshot; full feed validation, all edge cases and independent mission-status verification remain outstanding.
 
 ## Troubleshooting
 
@@ -185,14 +233,14 @@ Spacecraft descriptions, launch dates and dish diameters use a limited local ref
 
 Check logs with `pm2 logs mm --lines 100` if using the PM2 process named `mm`.
 
-## Data source and limitations
+## Project Information
 
-Data is provided by NASA's [Deep Space Network Now](https://eyes.nasa.gov/apps/dsn-now/dsn.html) service through its [XML feed](https://eyes.nasa.gov/dsn/data/dsn.xml).
+- [Changelog](CHANGELOG.md)
 
-This independent module is not affiliated with or endorsed by NASA. The XML endpoint is unofficial and may change without notice. Feed usage and attribution terms should be verified before public distribution. Spacecraft photographs and ground station clocks are not implemented in v1.4.
+## Support Development
 
-Compact and detailed rendering, refresh and rotation have been observed on a Raspberry Pi MagicMirror installation. Signal interpretation has been compared with a partial live XML snapshot; full feed validation, all edge cases and independent mission-status verification remain outstanding.
+If you find this module useful, please consider buying me a coffee to support its continued development.
 
-## Version history
+All my MagicMirror modules are developed and maintained in my spare time. Your support is greatly appreciated.
 
-See [CHANGELOG.md](CHANGELOG.md) for release details.
+[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/touaregwarrior)
